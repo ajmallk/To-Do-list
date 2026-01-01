@@ -1,0 +1,59 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Task List - Todo App{% endblock %}
+
+{% block content %}
+    <h2>My Tasks</h2>
+
+    <div style="margin-bottom: 20px;">
+        <a href="?filter=all" class="btn {% if filter_type == 'all' %}btn-success{% endif %}" style="margin-right: 10px;">All Tasks</a>
+        <a href="?filter=pending" class="btn {% if filter_type == 'pending' %}btn-secondary{% endif %}" style="margin-right: 10px;">Pending</a>
+        <a href="?filter=completed" class="btn {% if filter_type == 'completed' %}btn-secondary{% endif %}">Completed</a>
+    </div>
+
+    {% if tasks %}
+        <div style="display: grid; gap: 15px;">
+            {% for task in tasks %}
+                <div style="border: 2px solid {% if task.completed %}#28a745{% else %}#667eea{% endif %}; border-radius: 10px; padding: 20px; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div style="flex: 1;">
+                            <h3 style="margin: 0 0 10px 0; color: #333; {% if task.completed %}text-decoration: line-through; opacity: 0.6;{% endif %}">
+                                {{ task.title }}
+                            </h3>
+                            {% if task.description %}
+                                <p style="color: #666; margin: 0 0 10px 0;">{{ task.description|truncatewords:20 }}</p>
+                            {% endif %}
+                            <small style="color: #999;">
+                                Created: {{ task.created_at|date:"M d, Y" }}
+                                {% if task.completed %}
+                                    | ✅ Completed
+                                {% else %}
+                                    | ⏳ Pending
+                                {% endif %}
+                            </small>
+                        </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a href="{% url 'task_detail' task.pk %}" class="btn" style="font-size: 0.9em; padding: 8px 15px;">View</a>
+                            <a href="{% url 'task_update' task.pk %}" class="btn btn-secondary" style="font-size: 0.9em; padding: 8px 15px;">Edit</a>
+                            <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger" style="font-size: 0.9em; padding: 8px 15px;">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #666; margin-bottom: 15px;">No tasks found</h3>
+            <p style="color: #999; margin-bottom: 20px;">
+                {% if filter_type == 'completed' %}
+                    You haven't completed any tasks yet.
+                {% elif filter_type == 'pending' %}
+                    You have no pending tasks.
+                {% else %}
+                    Start by creating your first task!
+                {% endif %}
+            </p>
+            <a href="{% url 'task_create' %}" class="btn">Create Task</a>
+        </div>
+    {% endif %}
+{% endblock %}

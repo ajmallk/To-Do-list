@@ -1,0 +1,55 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}{{ task.title }} - Todo App{% endblock %}
+
+{% block content %}
+    <div style="margin-bottom: 20px;">
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">← Back to List</a>
+    </div>
+
+    <div style="border: 3px solid {% if task.completed %}#28a745{% else %}#667eea{% endif %}; border-radius: 15px; padding: 30px; background: #f8f9fa;">
+        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+            <h2 style="margin: 0; {% if task.completed %}text-decoration: line-through; opacity: 0.7;{% endif %}">
+                {{ task.title }}
+            </h2>
+            <div style="display: flex; gap: 10px;">
+                <a href="{% url 'task_update' task.pk %}" class="btn">Edit</a>
+                <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+            </div>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <h3 style="color: #667eea; margin-bottom: 10px;">Description</h3>
+            {% if task.description %}
+                <p style="color: #333; line-height: 1.6; white-space: pre-wrap;">{{ task.description }}</p>
+            {% else %}
+                <p style="color: #999; font-style: italic;">No description provided</p>
+            {% endif %}
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+            <h3 style="color: #667eea; margin-bottom: 15px;">Task Status</h3>
+            <div style="font-size: 1.2em;">
+                {% if task.completed %}
+                    <span style="color: #28a745; font-weight: bold;">✅ Completed</span>
+                {% else %}
+                    <span style="color: #ffc107; font-weight: bold;">⏳ Pending</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 10px;">
+            <h3 style="color: #667eea; margin-bottom: 15px;">Task Information</h3>
+            <div style="display: grid; gap: 10px;">
+                <div>
+                    <strong style="color: #666;">Created:</strong>
+                    <span style="color: #333;">{{ task.created_at|date:"F d, Y - g:i A" }}</span>
+                </div>
+                <div>
+                    <strong style="color: #666;">Last Updated:</strong>
+                    <span style="color: #333;">{{ task.updated_at|date:"F d, Y - g:i A" }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
